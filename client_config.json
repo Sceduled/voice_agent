@@ -1,0 +1,69 @@
+{
+  "_comment": "Edit this file to configure your AI voice agent. No code changes needed.",
+
+  "agent_name": "Arjun",
+  "brand_name": "Your Company Name",
+
+  "voice": {
+    "primary_language": "en-IN",
+    "languages": ["en-IN", "hi-IN"],
+
+    "language_configs": {
+      "en-IN": {
+        "stt": {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "language": "en-IN",
+          "endpointing": 100,
+          "keywords": [
+            "appointment:3",
+            "budget:2",
+            "visit:3"
+          ]
+        },
+        "tts": {
+          "provider": "sarvam",
+          "model": "bulbul:v3",
+          "voice_id": "shubh",
+          "language": "en-IN"
+        }
+      },
+      "hi-IN": {
+        "stt": {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "language": "hi"
+        },
+        "tts": {
+          "provider": "sarvam",
+          "model": "bulbul:v3",
+          "voice_id": "shubh",
+          "language": "hi-IN"
+        }
+      }
+    },
+
+    "llm": {
+      "provider": "groq",
+      "model": "llama-3.3-70b-versatile",
+      "temperature": 0.3,
+      "max_tokens": 120
+    },
+
+    "behaviour": {
+      "allow_interruptions": true,
+      "max_call_duration_seconds": 600,
+      "greeting": "auto"
+    },
+
+    "agent_instructions": "Ask about their requirements one question at a time. Be warm and professional."
+  },
+
+  "inventory": [
+    "Product A — description and price",
+    "Product B — description and price"
+  ],
+
+  "_comment_system_prompt": "Optional: set 'system_prompt' below to completely override the auto-generated prompt. Use {agent_name}, {brand_name}, {lead_name}, {context} as placeholders.",
+  "system_prompt": ""
+}

@@ -1,0 +1,11 @@
+.env
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+static/voice_audio/*.wav
+static/voice_audio/*.mp3
